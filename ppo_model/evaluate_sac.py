@@ -1,14 +1,25 @@
+import os
 import sys
-sys.path.insert(0, '/home/pavilion/ros2_ws/src/sumo_traffic_env')
-from sumo_traffic_env.sumo_env import SumoTrafficEnv
-from stable_baselines3 import SAC
 import time
+
+# Auto-resolve paths relative to project root
+SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
+PROJECT_ROOT = os.path.dirname(SCRIPT_DIR)
+sys.path.insert(0, os.path.join(PROJECT_ROOT, 'sumo_environment'))
+from sumo_env import SumoTrafficEnv
+from stable_baselines3 import SAC
 
 # Initialize environment with GUI enabled to watch the agent
 env = SumoTrafficEnv(gui=True)
 
-# Load the latest saved SAC checkpoint
-model_path = './logs/sac_ckpt_150000_steps.zip'
+# Look for final model or checkpoint
+candidates = [
+    os.path.join(PROJECT_ROOT, 'sac_model', 'logs', 'sac_agent_final.zip'),
+    os.path.join(SCRIPT_DIR, 'logs', 'sac_ckpt_150000_steps.zip'),
+    os.path.join(PROJECT_ROOT, 'sac_model', 'logs', 'sac_ckpt_150000_steps.zip')
+]
+model_path = next((p for p in candidates if os.path.exists(p)), candidates[0])
+
 print(f"Loading SAC model from {model_path}...")
 model = SAC.load(model_path, env=env)
 

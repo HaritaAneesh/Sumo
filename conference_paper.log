@@ -1,0 +1,618 @@
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.10.17)  6 DEC 2026 19:00
+entering extended mode
+ restricted \write18 enabled.
+ %&-line parsing enabled.
+**conference_paper.tex
+(./conference_paper.tex
+LaTeX2e <2023-11-01> patch level 1
+L3 programming layer <2024-01-22>
+(./svproc.cls
+Document Class: svproc 2016/07/20 v1.3 
+ LaTeX document class for Proceedings volumes
+(/usr/share/texlive/texmf-dist/tex/latex/base/article.cls
+Document Class: article 2023/05/17 v1.4n Standard LaTeX document class
+(/usr/share/texlive/texmf-dist/tex/latex/base/size10.clo
+File: size10.clo 2023/05/17 v1.4n Standard LaTeX file (size option)
+)
+\c@part=\count187
+\c@section=\count188
+\c@subsection=\count189
+\c@subsubsection=\count190
+\c@paragraph=\count191
+\c@subparagraph=\count192
+\c@figure=\count193
+\c@table=\count194
+\abovecaptionskip=\skip48
+\belowcaptionskip=\skip49
+\bibindent=\dimen140
+)
+(/usr/share/texlive/texmf-dist/tex/latex/tools/multicol.sty
+Package: multicol 2023/03/30 v1.9f multicolumn formatting (FMi)
+\c@tracingmulticols=\count195
+\mult@box=\box51
+\multicol@leftmargin=\dimen141
+\c@unbalance=\count196
+\c@collectmore=\count197
+\doublecol@number=\count198
+\multicoltolerance=\count199
+\multicolpretolerance=\count266
+\full@width=\dimen142
+\page@free=\dimen143
+\premulticols=\dimen144
+\postmulticols=\dimen145
+\multicolsep=\skip50
+\multicolbaselineskip=\skip51
+\partial@page=\box52
+\last@line=\box53
+\mc@boxedresult=\box54
+\maxbalancingoverflow=\dimen146
+\mult@rightbox=\box55
+\mult@grightbox=\box56
+\mult@firstbox=\box57
+\mult@gfirstbox=\box58
+\@tempa=\box59
+\@tempa=\box60
+\@tempa=\box61
+\@tempa=\box62
+\@tempa=\box63
+\@tempa=\box64
+\@tempa=\box65
+\@tempa=\box66
+\@tempa=\box67
+\@tempa=\box68
+\@tempa=\box69
+\@tempa=\box70
+\@tempa=\box71
+\@tempa=\box72
+\@tempa=\box73
+\@tempa=\box74
+\@tempa=\box75
+\@tempa=\box76
+\@tempa=\box77
+\@tempa=\box78
+\@tempa=\box79
+\@tempa=\box80
+\@tempa=\box81
+\@tempa=\box82
+\@tempa=\box83
+\@tempa=\box84
+\@tempa=\box85
+\@tempa=\box86
+\@tempa=\box87
+\@tempa=\box88
+\@tempa=\box89
+\@tempa=\box90
+\@tempa=\box91
+\@tempa=\box92
+\@tempa=\box93
+\@tempa=\box94
+\c@minrows=\count267
+\c@columnbadness=\count268
+\c@finalcolumnbadness=\count269
+\last@try=\dimen147
+\multicolovershoot=\dimen148
+\multicolundershoot=\dimen149
+\mult@nat@firstbox=\box95
+\colbreak@box=\box96
+\mc@col@check@num=\count270
+)
+(/usr/share/texlive/texmf-dist/tex/latex/oberdiek/aliascnt.sty
+Package: aliascnt 2018/09/07 v1.5 Alias counters (HO)
+)
+\c@chapter=\count271
+LaTeX Font Info:    Redeclaring math symbol \Gamma on input line 369.
+LaTeX Font Info:    Redeclaring math symbol \Delta on input line 370.
+LaTeX Font Info:    Redeclaring math symbol \Theta on input line 371.
+LaTeX Font Info:    Redeclaring math symbol \Lambda on input line 372.
+LaTeX Font Info:    Redeclaring math symbol \Xi on input line 373.
+LaTeX Font Info:    Redeclaring math symbol \Pi on input line 374.
+LaTeX Font Info:    Redeclaring math symbol \Sigma on input line 375.
+LaTeX Font Info:    Redeclaring math symbol \Upsilon on input line 376.
+LaTeX Font Info:    Redeclaring math symbol \Phi on input line 377.
+LaTeX Font Info:    Redeclaring math symbol \Psi on input line 378.
+LaTeX Font Info:    Redeclaring math symbol \Omega on input line 379.
+\tocchpnum=\dimen150
+\tocsecnum=\dimen151
+\tocsectotal=\dimen152
+\tocsubsecnum=\dimen153
+\tocsubsectotal=\dimen154
+\tocsubsubsecnum=\dimen155
+\tocsubsubsectotal=\dimen156
+\tocparanum=\dimen157
+\tocparatotal=\dimen158
+\tocsubparanum=\dimen159
+\@tempcntc=\count272
+\fnindent=\dimen160
+\c@@inst=\count273
+\c@@auth=\count274
+\c@auco=\count275
+\instindent=\dimen161
+\authrun=\box97
+\authorrunning=\toks17
+\tocauthor=\toks18
+\titrun=\box98
+\titlerunning=\toks19
+\toctitle=\toks20
+\c@theorem=\count276
+\c@case=\count277
+\c@conjecture=\count278
+\c@corollary=\count279
+\c@definition=\count280
+\c@example=\count281
+\c@exercise=\count282
+\c@lemma=\count283
+\c@note=\count284
+\c@problem=\count285
+\c@property=\count286
+\c@proposition=\count287
+\c@question=\count288
+\c@solution=\count289
+\c@remark=\count290
+\headlineindent=\dimen162
+)
+(/usr/share/texlive/texmf-dist/tex/latex/url/url.sty
+\Urlmuskip=\muskip16
+Package: url 2013/09/16  ver 3.4  Verb mode for urls, etc.
+)
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/graphicx.sty
+Package: graphicx 2021/09/16 v1.2d Enhanced LaTeX Graphics (DPC,SPQR)
+
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/keyval.sty
+Package: keyval 2022/05/29 v1.15 key=value parser (DPC)
+\KV@toks@=\toks21
+)
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/graphics.sty
+Package: graphics 2022/03/10 v1.4e Standard LaTeX Graphics (DPC,SPQR)
+
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/trig.sty
+Package: trig 2021/08/11 v1.11 sin cos tan (DPC)
+)
+(/usr/share/texlive/texmf-dist/tex/latex/graphics-cfg/graphics.cfg
+File: graphics.cfg 2016/06/04 v1.11 sample graphics configuration
+)
+Package graphics Info: Driver file: pdftex.def on input line 107.
+
+(/usr/share/texlive/texmf-dist/tex/latex/graphics-def/pdftex.def
+File: pdftex.def 2022/09/22 v1.2b Graphics/color driver for pdftex
+))
+\Gin@req@height=\dimen163
+\Gin@req@width=\dimen164
+)
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsmath.sty
+Package: amsmath 2023/05/13 v2.17o AMS math features
+\@mathmargin=\skip52
+
+For additional information on amsmath, use the `?' option.
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amstext.sty
+Package: amstext 2021/08/26 v2.01 AMS text
+
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsgen.sty
+File: amsgen.sty 1999/11/30 v2.0 generic functions
+\@emptytoks=\toks22
+\ex@=\dimen165
+))
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsbsy.sty
+Package: amsbsy 1999/11/29 v1.2d Bold Symbols
+\pmbraise@=\dimen166
+)
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsopn.sty
+Package: amsopn 2022/04/08 v2.04 operator names
+)
+\inf@bad=\count291
+LaTeX Info: Redefining \frac on input line 234.
+\uproot@=\count292
+\leftroot@=\count293
+LaTeX Info: Redefining \overline on input line 399.
+LaTeX Info: Redefining \colon on input line 410.
+\classnum@=\count294
+\DOTSCASE@=\count295
+LaTeX Info: Redefining \ldots on input line 496.
+LaTeX Info: Redefining \dots on input line 499.
+LaTeX Info: Redefining \cdots on input line 620.
+\Mathstrutbox@=\box99
+\strutbox@=\box100
+LaTeX Info: Redefining \big on input line 722.
+LaTeX Info: Redefining \Big on input line 723.
+LaTeX Info: Redefining \bigg on input line 724.
+LaTeX Info: Redefining \Bigg on input line 725.
+\big@size=\dimen167
+LaTeX Font Info:    Redeclaring font encoding OML on input line 743.
+LaTeX Font Info:    Redeclaring font encoding OMS on input line 744.
+\macc@depth=\count296
+LaTeX Info: Redefining \bmod on input line 905.
+LaTeX Info: Redefining \pmod on input line 910.
+LaTeX Info: Redefining \smash on input line 940.
+LaTeX Info: Redefining \relbar on input line 970.
+LaTeX Info: Redefining \Relbar on input line 971.
+\c@MaxMatrixCols=\count297
+\dotsspace@=\muskip17
+\c@parentequation=\count298
+\dspbrk@lvl=\count299
+\tag@help=\toks23
+\row@=\count300
+\column@=\count301
+\maxfields@=\count302
+\andhelp@=\toks24
+\eqnshift@=\dimen168
+\alignsep@=\dimen169
+\tagshift@=\dimen170
+\tagwidth@=\dimen171
+\totwidth@=\dimen172
+\lineht@=\dimen173
+\@envbody=\toks25
+\multlinegap=\skip53
+\multlinetaggap=\skip54
+\mathdisplay@stack=\toks26
+LaTeX Info: Redefining \[ on input line 2953.
+LaTeX Info: Redefining \] on input line 2954.
+)
+(/usr/share/texlive/texmf-dist/tex/latex/amsfonts/amssymb.sty
+Package: amssymb 2013/01/14 v3.01 AMS font symbols
+
+(/usr/share/texlive/texmf-dist/tex/latex/amsfonts/amsfonts.sty
+Package: amsfonts 2013/01/14 v3.01 Basic AMSFonts support
+\symAMSa=\mathgroup4
+\symAMSb=\mathgroup5
+LaTeX Font Info:    Redeclaring math symbol \hbar on input line 98.
+LaTeX Font Info:    Overwriting math alphabet `\mathfrak' in version `bold'
+(Font)                  U/euf/m/n --> U/euf/b/n on input line 106.
+))
+(/usr/share/texlive/texmf-dist/tex/latex/tools/tabularx.sty
+Package: tabularx 2023/07/08 v2.11c `tabularx' package (DPC)
+
+(/usr/share/texlive/texmf-dist/tex/latex/tools/array.sty
+Package: array 2023/10/16 v2.5g Tabular extension package (FMi)
+\col@sep=\dimen174
+\ar@mcellbox=\box101
+\extrarowheight=\dimen175
+\NC@list=\toks27
+\extratabsurround=\skip55
+\backup@length=\skip56
+\ar@cellbox=\box102
+)
+\TX@col@width=\dimen176
+\TX@old@table=\dimen177
+\TX@old@col=\dimen178
+\TX@target=\dimen179
+\TX@delta=\dimen180
+\TX@cols=\count303
+\TX@ftn=\toks28
+)
+(/usr/share/texlive/texmf-dist/tex/latex/geometry/geometry.sty
+Package: geometry 2020/01/02 v5.9 Page Geometry
+
+(/usr/share/texlive/texmf-dist/tex/generic/iftex/ifvtex.sty
+Package: ifvtex 2019/10/25 v1.7 ifvtex legacy package. Use iftex instead.
+
+(/usr/share/texlive/texmf-dist/tex/generic/iftex/iftex.sty
+Package: iftex 2022/02/03 v1.0f TeX engine tests
+))
+\Gm@cnth=\count304
+\Gm@cntv=\count305
+\c@Gm@tempcnt=\count306
+\Gm@bindingoffset=\dimen181
+\Gm@wd@mp=\dimen182
+\Gm@odd@mp=\dimen183
+\Gm@even@mp=\dimen184
+\Gm@layoutwidth=\dimen185
+\Gm@layoutheight=\dimen186
+\Gm@layouthoffset=\dimen187
+\Gm@layoutvoffset=\dimen188
+\Gm@dimlist=\toks29
+)
+(/usr/share/texlive/texmf-dist/tex/latex/l3backend/l3backend-pdftex.def
+File: l3backend-pdftex.def 2024-01-04 L3 backend support: PDF output (pdfTeX)
+\l__color_backend_stack_int=\count307
+\l__pdf_internal_box=\box103
+)
+(./conference_paper.aux)
+\openout1 = `conference_paper.aux'.
+
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 45.
+LaTeX Font Info:    ... okay on input line 45.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 45.
+LaTeX Font Info:    ... okay on input line 45.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 45.
+LaTeX Font Info:    ... okay on input line 45.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 45.
+LaTeX Font Info:    ... okay on input line 45.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 45.
+LaTeX Font Info:    ... okay on input line 45.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 45.
+LaTeX Font Info:    ... okay on input line 45.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 45.
+LaTeX Font Info:    ... okay on input line 45.
+
+(/usr/share/texlive/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
+[Loading MPS to PDF converter (version 2006.09.02).]
+\scratchcounter=\count308
+\scratchdimen=\dimen189
+\scratchbox=\box104
+\nofMPsegments=\count309
+\nofMParguments=\count310
+\everyMPshowfont=\toks30
+\MPscratchCnt=\count311
+\MPscratchDim=\dimen190
+\MPnumerator=\count312
+\makeMPintoPDFobject=\count313
+\everyMPtoPDFconversion=\toks31
+) (/usr/share/texlive/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base.sty
+Package: epstopdf-base 2020-01-24 v2.11 Base part for package epstopdf
+Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 4
+85.
+
+(/usr/share/texlive/texmf-dist/tex/latex/latexconfig/epstopdf-sys.cfg
+File: epstopdf-sys.cfg 2010/07/13 v1.3 Configuration of (r)epstopdf for TeX Liv
+e
+))
+*geometry* driver: auto-detecting
+*geometry* detected driver: pdftex
+*geometry* verbose mode - [ preamble ] result:
+* driver: pdftex
+* paper: <default>
+* layout: <same size as paper>
+* layoutoffset:(h,v)=(0.0pt,0.0pt)
+* modes: twoside 
+* h-part:(L,W,R)=(93.95122pt, 426.39256pt, 93.95122pt)
+* v-part:(T,H,B)=(72.26999pt, 650.43001pt, 72.26999pt)
+* \paperwidth=614.295pt
+* \paperheight=794.96999pt
+* \textwidth=426.39256pt
+* \textheight=650.43001pt
+* \oddsidemargin=21.68123pt
+* \evensidemargin=21.68123pt
+* \topmargin=-28.0pt
+* \headheight=12.0pt
+* \headsep=16.0pt
+* \topskip=10.0pt
+* \footskip=30.0pt
+* \marginparwidth=90.0pt
+* \marginparsep=11.0pt
+* \columnsep=10.0pt
+* \skip\footins=9.0pt plus 4.0pt minus 2.0pt
+* \hoffset=0.0pt
+* \voffset=0.0pt
+* \mag=1000
+* \@twocolumnfalse
+* \@twosidetrue
+* \@mparswitchtrue
+* \@reversemarginfalse
+* (1in=72.27pt=25.4mm, 1cm=28.453pt)
+
+LaTeX Font Info:    Trying to load font information for U+msa on input line 61.
+
+(/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsa.fd
+File: umsa.fd 2013/01/14 v3.01 AMS symbols A
+)
+LaTeX Font Info:    Trying to load font information for U+msb on input line 61.
+
+
+(/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsb.fd
+File: umsb.fd 2013/01/14 v3.01 AMS symbols B
+) [1
+
+
+{/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map}]
+LaTeX Font Info:    Font shape `OT1/cmtt/bx/n' in size <10> not available
+(Font)              Font shape `OT1/cmtt/m/n' tried instead on input line 134.
+ [2] [3]
+<conference_figures/architecture_overall.png, id=28, 2850.65pt x 1324.95pt>
+File: conference_figures/architecture_overall.png Graphic file (type png)
+<use conference_figures/architecture_overall.png>
+Package pdftex.def Info: conference_figures/architecture_overall.png  used on i
+nput line 184.
+(pdftex.def)             Requested size: 306.04742pt x 142.24739pt.
+ [4 <./conference_figures/architecture_overall.png (PNG copy)>]
+Overfull \hbox (37.40594pt too wide) in paragraph at lines 239--241
+\OT1/cmr/m/n/10 field width $\OML/cmm/m/it/10 ^^[[] \OT1/cmr/m/n/10 = 25\OML/cm
+m/m/it/10 :\OT1/cmr/m/n/10 0$m. The en-coder cou-ples seam-lessly into \OT1/cmt
+t/m/n/10 sumo[]env.py \OT1/cmr/m/n/10 via \OT1/cmtt/m/n/10 get[]place[]cells(la
+ne[]id)\OT1/cmr/m/n/10 ,
+ []
+
+<conference_figures/hippocampal_rbf_mapping.png, id=35, 732.8178pt x 406.3983pt
+>
+File: conference_figures/hippocampal_rbf_mapping.png Graphic file (type png)
+<use conference_figures/hippocampal_rbf_mapping.png>
+Package pdftex.def Info: conference_figures/hippocampal_rbf_mapping.png  used o
+n input line 258.
+(pdftex.def)             Requested size: 204.66203pt x 113.49928pt.
+<conference_figures/graph4_sensory_heatmap.png, id=37, 433.62pt x 289.08pt>
+File: conference_figures/graph4_sensory_heatmap.png Graphic file (type png)
+<use conference_figures/graph4_sensory_heatmap.png>
+Package pdftex.def Info: conference_figures/graph4_sensory_heatmap.png  used on
+ input line 259.
+(pdftex.def)             Requested size: 170.71231pt x 113.8082pt.
+[5 <./conference_figures/hippocampal_rbf_mapping.png> <./conference_figures/gra
+ph4_sensory_heatmap.png>]
+<conference_figures/architecture_basal_ganglia.png, id=45, 860.013pt x 462.528p
+t>
+File: conference_figures/architecture_basal_ganglia.png Graphic file (type png)
+
+<use conference_figures/architecture_basal_ganglia.png>
+Package pdftex.def Info: conference_figures/architecture_basal_ganglia.png  use
+d on input line 284.
+(pdftex.def)             Requested size: 222.19397pt x 119.49927pt.
+
+Overfull \hbox (1.17049pt too wide) in paragraph at lines 290--295
+\OT1/cmr/m/n/10 The nav-i-ga-tion prob-lem is for-mu-lated as a con-tin-u-ous M
+arkov De-ci-sion Pro-cess $\OMS/cmsy/m/n/10 M \OT1/cmr/m/n/10 = \OMS/cmsy/m/n/1
+0 hS\OML/cmm/m/it/10 ; \OMS/cmsy/m/n/10 A\OML/cmm/m/it/10 ; \OMS/cmsy/m/n/10 P\
+OML/cmm/m/it/10 ; \OMS/cmsy/m/n/10 R\OML/cmm/m/it/10 ; ^^M\OMS/cmsy/m/n/10 i$
+ []
+
+<conference_figures/mdp_reward_1_progress.png, id=46, 860.013pt x 462.528pt>
+File: conference_figures/mdp_reward_1_progress.png Graphic file (type png)
+<use conference_figures/mdp_reward_1_progress.png>
+Package pdftex.def Info: conference_figures/mdp_reward_1_progress.png  used on 
+input line 314.
+(pdftex.def)             Requested size: 179.87318pt x 96.73851pt.
+<conference_figures/mdp_reward_2_velocity.png, id=47, 860.013pt x 462.528pt>
+File: conference_figures/mdp_reward_2_velocity.png Graphic file (type png)
+<use conference_figures/mdp_reward_2_velocity.png>
+Package pdftex.def Info: conference_figures/mdp_reward_2_velocity.png  used on 
+input line 315.
+(pdftex.def)             Requested size: 179.87318pt x 96.73851pt.
+<conference_figures/mdp_reward_3_safety.png, id=48, 860.013pt x 462.528pt>
+File: conference_figures/mdp_reward_3_safety.png Graphic file (type png)
+<use conference_figures/mdp_reward_3_safety.png>
+Package pdftex.def Info: conference_figures/mdp_reward_3_safety.png  used on in
+put line 316.
+(pdftex.def)             Requested size: 179.87318pt x 96.73851pt.
+<conference_figures/mdp_reward_4_signal.png, id=49, 860.013pt x 462.528pt>
+File: conference_figures/mdp_reward_4_signal.png Graphic file (type png)
+<use conference_figures/mdp_reward_4_signal.png>
+Package pdftex.def Info: conference_figures/mdp_reward_4_signal.png  used on in
+put line 317.
+(pdftex.def)             Requested size: 179.87318pt x 96.73851pt.
+<conference_figures/architecture_ppo.png, id=50, 896.148pt x 483.9681pt>
+File: conference_figures/architecture_ppo.png Graphic file (type png)
+<use conference_figures/architecture_ppo.png>
+Package pdftex.def Info: conference_figures/architecture_ppo.png  used on input
+ line 343.
+(pdftex.def)             Requested size: 221.27428pt x 119.5pt.
+[6 <./conference_figures/architecture_basal_ganglia.png>]
+<conference_figures/architecture_sac.png, id=55, 896.148pt x 483.9681pt>
+File: conference_figures/architecture_sac.png Graphic file (type png)
+<use conference_figures/architecture_sac.png>
+Package pdftex.def Info: conference_figures/architecture_sac.png  used on input
+ line 369.
+(pdftex.def)             Requested size: 221.27428pt x 119.5pt.
+ [7 <./conference_figures/mdp_reward_1_progress.png> <./conference_figures/mdp_
+reward_2_velocity.png> <./conference_figures/mdp_reward_3_safety.png> <./confer
+ence_figures/mdp_reward_4_signal.png> <./conference_figures/architecture_ppo.pn
+g>]
+<conference_figures/architecture_ddpg.png, id=65, 896.148pt x 483.9681pt>
+File: conference_figures/architecture_ddpg.png Graphic file (type png)
+<use conference_figures/architecture_ddpg.png>
+Package pdftex.def Info: conference_figures/architecture_ddpg.png  used on inpu
+t line 394.
+(pdftex.def)             Requested size: 221.27428pt x 119.5pt.
+ [8 <./conference_figures/architecture_sac.png> <./conference_figures/architect
+ure_ddpg.png>]
+<conference_figures/graph1_bio_convergence.png, id=72, 433.62pt x 289.08pt>
+File: conference_figures/graph1_bio_convergence.png Graphic file (type png)
+<use conference_figures/graph1_bio_convergence.png>
+Package pdftex.def Info: conference_figures/graph1_bio_convergence.png  used on
+ input line 464.
+(pdftex.def)             Requested size: 149.3741pt x 99.58272pt.
+<conference_figures/graph3_success_rate.png, id=73, 433.62pt x 289.08pt>
+File: conference_figures/graph3_success_rate.png Graphic file (type png)
+<use conference_figures/graph3_success_rate.png>
+Package pdftex.def Info: conference_figures/graph3_success_rate.png  used on in
+put line 465.
+(pdftex.def)             Requested size: 149.3741pt x 99.58272pt.
+<conference_figures/graph5_velocity_profile.png, id=74, 433.62pt x 289.08pt>
+File: conference_figures/graph5_velocity_profile.png Graphic file (type png)
+<use conference_figures/graph5_velocity_profile.png>
+Package pdftex.def Info: conference_figures/graph5_velocity_profile.png  used o
+n input line 472.
+(pdftex.def)             Requested size: 149.3741pt x 99.58272pt.
+<conference_figures/graph2_waiting_time.png, id=75, 433.62pt x 289.08pt>
+File: conference_figures/graph2_waiting_time.png Graphic file (type png)
+<use conference_figures/graph2_waiting_time.png>
+Package pdftex.def Info: conference_figures/graph2_waiting_time.png  used on in
+put line 473.
+(pdftex.def)             Requested size: 149.3741pt x 99.58272pt.
+
+[9 <./conference_figures/graph1_bio_convergence.png> <./conference_figures/grap
+h3_success_rate.png> <./conference_figures/graph5_velocity_profile.png> <./conf
+erence_figures/graph2_waiting_time.png>]
+<conference_figures/ppo_vs_sac_comparison.png, id=84, 623.4492pt x 394.5942pt>
+File: conference_figures/ppo_vs_sac_comparison.png Graphic file (type png)
+<use conference_figures/ppo_vs_sac_comparison.png>
+Package pdftex.def Info: conference_figures/ppo_vs_sac_comparison.png  used on 
+input line 499.
+(pdftex.def)             Requested size: 170.82594pt x 108.11935pt.
+<conference_figures/comparison_bar_chart.png, id=85, 927.9468pt x 316.0608pt>
+File: conference_figures/comparison_bar_chart.png Graphic file (type png)
+<use conference_figures/comparison_bar_chart.png>
+Package pdftex.def Info: conference_figures/comparison_bar_chart.png  used on i
+nput line 534.
+(pdftex.def)             Requested size: 204.65866pt x 69.7072pt.
+<conference_figures/comparison_reward_curve.png, id=86, 679.338pt x 368.577pt>
+File: conference_figures/comparison_reward_curve.png Graphic file (type png)
+<use conference_figures/comparison_reward_curve.png>
+Package pdftex.def Info: conference_figures/comparison_reward_curve.png  used o
+n input line 535.
+(pdftex.def)             Requested size: 188.79321pt x 102.43036pt.
+
+Overfull \hbox (1.85622pt too wide) in paragraph at lines 549--554
+\OT1/cmr/m/n/10 out-per-form-ing PPO ($\OMS/cmsy/m/n/10 ^^@\OT1/cmr/m/n/10 525\
+OML/cmm/m/it/10 :\OT1/cmr/m/n/10 85$) by $+343\OML/cmm/m/it/10 :\OT1/cmr/m/n/10
+ 45$ points ($65\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 3%$ penalty re-duc-tion) and 
+SAC ($\OMS/cmsy/m/n/10 ^^@\OT1/cmr/m/n/10 503\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 
+00$)
+ []
+
+
+Overfull \hbox (5.8365pt too wide) in paragraph at lines 554--558
+[]\OT1/cmr/bx/n/10 Superior Traf-fic Cruis-ing Through-put: \OT1/cmr/m/n/10 DDP
+G achieves a mean cruis-ing ve-loc-ity of $[]$m/s
+ []
+
+<conference_figures/ddpg_training_dashboard.png, id=87, 813.7602pt x 542.7477pt
+>
+File: conference_figures/ddpg_training_dashboard.png Graphic file (type png)
+<use conference_figures/ddpg_training_dashboard.png>
+Package pdftex.def Info: conference_figures/ddpg_training_dashboard.png  used o
+n input line 569.
+(pdftex.def)             Requested size: 153.57301pt x 102.42747pt.
+<conference_figures/ddpg_loss_curves.png, id=88, 607.068pt x 317.988pt>
+File: conference_figures/ddpg_loss_curves.png Graphic file (type png)
+<use conference_figures/ddpg_loss_curves.png>
+Package pdftex.def Info: conference_figures/ddpg_loss_curves.png  used on input
+ line 570.
+(pdftex.def)             Requested size: 195.54404pt x 102.42783pt.
+[10 <./conference_figures/ppo_vs_sac_comparison.png>] [11 <./conference_figures
+/comparison_bar_chart.png> <./conference_figures/comparison_reward_curve.png> <
+./conference_figures/ddpg_training_dashboard.png> <./conference_figures/ddpg_lo
+ss_curves.png>]
+Overfull \hbox (6.64236pt too wide) in paragraph at lines 609--610
+ \OT1/cmr/bx/n/10 Ac-knowl-edge-ment \OT1/cmr/m/n/10 The au-thors grate-fully a
+c-knowl-edge Sri Mata Am-ri-tanan-damayi Devi (Amma),
+ []
+
+[12] [13] (./conference_paper.aux)
+ ***********
+LaTeX2e <2023-11-01> patch level 1
+L3 programming layer <2024-01-22>
+ ***********
+ ) 
+Here is how much of TeX's memory you used:
+ 3991 strings out of 476182
+ 62515 string characters out of 5795594
+ 1938975 words of memory out of 5000000
+ 25958 multiletter control sequences out of 15000+600000
+ 566307 words of font info for 68 fonts, out of 8000000 for 9000
+ 14 hyphenation exceptions out of 8191
+ 57i,17n,65p,1624b,275s stack positions out of 10000i,1000n,20000p,200000b,200000s
+</usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb></us
+r/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx12.pfb></usr/shar
+e/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx9.pfb></usr/share/texli
+ve/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></usr/share/texlive/tex
+mf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></usr/share/texlive/texmf-dis
+t/fonts/type1/public/amsfonts/cm/cmmi5.pfb></usr/share/texlive/texmf-dist/fonts
+/type1/public/amsfonts/cm/cmmi6.pfb></usr/share/texlive/texmf-dist/fonts/type1/
+public/amsfonts/cm/cmmi7.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/
+amsfonts/cm/cmmi9.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfont
+s/cm/cmr10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cm
+r5.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr6.pfb><
+/usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb></usr/sha
+re/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr9.pfb></usr/share/texli
+ve/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/share/texlive/tex
+mf-dist/fonts/type1/public/amsfonts/cm/cmsy5.pfb></usr/share/texlive/texmf-dist
+/fonts/type1/public/amsfonts/cm/cmsy6.pfb></usr/share/texlive/texmf-dist/fonts/
+type1/public/amsfonts/cm/cmsy7.pfb></usr/share/texlive/texmf-dist/fonts/type1/p
+ublic/amsfonts/cm/cmsy9.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/a
+msfonts/cm/cmti9.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts
+/cm/cmtt10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cm
+tt9.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/symbols/msbm
+10.pfb>
+Output written on conference_paper.pdf (13 pages, 5538301 bytes).
+PDF statistics:
+ 203 PDF objects out of 1000 (max. 8388607)
+ 101 compressed objects within 2 object streams
+ 0 named destinations out of 1000 (max. 500000)
+ 101 words of extra memory for PDF output out of 10000 (max. 10000000)
+

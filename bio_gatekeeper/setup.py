@@ -27,6 +27,7 @@ setup(
 	  'bg_gatekeeper_node = bg_gatekeeper_pkg.bg_gatekeeper_node:main',
 	  'rl_agent_node = bg_gatekeeper_pkg.rl_agent_node:main',
 	  'traffic_env_node = bg_gatekeeper_pkg.traffic_env_node:main',
+	  'turtlebot_bio_runner = bg_gatekeeper_pkg.turtlebot_bio_runner:main',
         ],
     },
 )

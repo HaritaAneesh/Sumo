@@ -1,0 +1,106 @@
+\relax 
+\citation{zhao2024survey,he2026brain}
+\citation{xu2026adaptive,tian2026decision}
+\citation{pedamonti2025multitask,zhao2025risk}
+\@writefile{toc}{\contentsline {title}{Progressive Deep Reinforcement Learning for Autonomous Urban Navigation in SUMO: A Comparative Study of PPO, SAC, and DDPG with Bio-Inspired Hippocampal-Basal Ganglia Control}{1}{}\protected@file@percent }
+\@writefile{toc}{\authcount {4}}
+\@writefile{toc}{\contentsline {author}{Harita Aneesh, Sheron George, Don S, Divya Udayan J}{1}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {1}Introduction}{1}{}\protected@file@percent }
+\newlabel{sec:intro}{{1}{1}{}{}{}}
+\citation{lin2025ramp,zhang2026traffic}
+\citation{lin2026multiagent,lin2025kan}
+\citation{krajzewicz2012recent}
+\citation{towers2023gymnasium}
+\citation{dosovitskiy2017carla}
+\citation{treiber2000congested}
+\citation{sreejith2021intellisignal}
+\citation{schulman2017proximal}
+\citation{haarnoja2018soft}
+\citation{lin2026multiagent,pedamonti2025multitask}
+\citation{lillicrap2015continuous,silver2014deterministic}
+\citation{fujimoto2018addressing}
+\citation{tian2026decision}
+\citation{lin2025kan}
+\citation{kumaar2023mobile,mohanraj2022mobile}
+\citation{okeefe1978hippocampus,banino2018vector,he2026brain}
+\citation{xu2026adaptive,sajikumar2026intelligent,divya2025ground}
+\@writefile{toc}{\contentsline {section}{\numberline {2}Related Work}{2}{}\protected@file@percent }
+\newlabel{sec:related}{{2}{2}{}{}{}}
+\citation{treiber2000congested,krajzewicz2012recent}
+\citation{okeefe1978hippocampus,he2026brain}
+\@writefile{toc}{\contentsline {section}{\numberline {3}Bio-Inspired SUMO Framework and State Formulation}{3}{}\protected@file@percent }
+\newlabel{sec:env}{{3}{3}{}{}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces Overall system architecture of the bio-inspired autonomous urban navigation framework integrating SUMO/TraCI, 19-D Hippocampal RBF perception, Basal Ganglia DRL control (PPO, SAC, or DDPG), and the multi-objective reward engine.}}{3}{}\protected@file@percent }
+\newlabel{fig:overall_arch}{{1}{3}{}{}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.1}Road Network, 12 TLS Coordination, and Krauss Physics}{3}{}\protected@file@percent }
+\newlabel{eq:krauss}{{1}{3}{}{}{}}
+\newlabel{eq:speed_update}{{2}{3}{}{}{}}
+\citation{pedamonti2025multitask}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.2}19-D Hippocampal RBF Spatial Mapping (Core Novelty)}{4}{}\protected@file@percent }
+\newlabel{eq:rbf_place}{{3}{4}{}{}{}}
+\newlabel{eq:obs_vec}{{4}{4}{}{}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces Hippocampal topological road segmentation (top) and continuous Gaussian RBF place-cell activations $\phi _i(x) = \exp (-\|x - c_i\|^2 / 2\sigma ^2)$ across corridor centroids (bottom).}}{4}{}\protected@file@percent }
+\newlabel{fig:rbf_map}{{2}{4}{}{}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.3}Basal Ganglia Action Selection and Multi-Objective MDP}{4}{}\protected@file@percent }
+\citation{schulman2017proximal}
+\citation{haarnoja2018soft}
+\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces Basal Ganglia action selection circuit mapped onto continuous Actor-Critic DRL control ($\mu _\theta $/$\pi _\theta $ motor selection and SNc dopaminergic TD-error $\delta _t$).}}{5}{}\protected@file@percent }
+\newlabel{fig:basal_ganglia}{{3}{5}{}{}{}}
+\newlabel{eq:reward_total}{{5}{5}{}{}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {4}Progressive DRL Architectures (PPO, SAC, DDPG)}{5}{}\protected@file@percent }
+\newlabel{sec:architectures}{{4}{5}{}{}{}}
+\newlabel{eq:ppo_clip}{{9}{5}{}{}{}}
+\citation{lillicrap2015continuous,silver2014deterministic}
+\@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces Closed-loop MDP decomposition across the four reward channels: $r_{\text  {progress}}$, $r_{\text  {velocity}}$, $r_{\text  {safety}}$, and $r_{\text  {signal}}$.}}{6}{}\protected@file@percent }
+\newlabel{fig:mdp_channels}{{4}{6}{}{}{}}
+\newlabel{eq:sac_obj}{{10}{6}{}{}{}}
+\newlabel{eq:ddpg_policy_grad}{{11}{6}{}{}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {5}Experimental Setup and Benchmark Results}{6}{}\protected@file@percent }
+\newlabel{sec:results}{{5}{6}{}{}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.1}PPO \& SAC Baselines: Exploratory Trapping and Velocity Paralysis}{6}{}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {5}{\ignorespaces Stochastic DRL architectures: (left) on-policy PPO with 2,048-step rollout buffer and clipped loss; (right) off-policy SAC with squashed Gaussian actor and twin Q-critics.}}{7}{}\protected@file@percent }
+\newlabel{fig:ppo_sac_arch}{{5}{7}{}{}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {6}{\ignorespaces Deep Deterministic Policy Gradient (DDPG) architecture: deterministic actor $\mu _\theta (s)$, Gaussian training noise ($\sigma =0.1$), 100K replay buffer, and Polyak target networks ($\tau =0.005$).}}{7}{}\protected@file@percent }
+\newlabel{fig:ddpg_arch}{{6}{7}{}{}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {1}{\ignorespaces Hyperparameter configuration across evaluated DRL paradigms (500K steps each).}}{7}{}\protected@file@percent }
+\newlabel{tab:hyperparams}{{1}{7}{}{}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {7}{\ignorespaces Stochastic baseline behavior: (left) velocity paralysis drop under sensory noise; (right) PPO vs. SAC reward progression remaining below $-350$ in dense traffic.}}{8}{}\protected@file@percent }
+\newlabel{fig:ppo_sac_comp}{{7}{8}{}{}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.2}Tri-Model Benchmark and DDPG Q-Overestimation Analysis}{8}{}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {2}{\ignorespaces Empirical benchmark across PPO, SAC, and DDPG (10 evaluation episodes).}}{8}{}\protected@file@percent }
+\newlabel{tab:results}{{2}{8}{}{}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {8}{\ignorespaces Tri-model benchmark across PPO, SAC, and DDPG: (left) cruising velocity and mean episode reward vs. target speed ($11.2$\,m/s); (right) 500K-step reward trajectories.}}{8}{}\protected@file@percent }
+\newlabel{fig:benchmark_pair}{{8}{8}{}{}{}}
+\citation{prasad2025design}
+\bibcite{xu2026adaptive}{1}
+\bibcite{tian2026decision}{2}
+\bibcite{lin2026multiagent}{3}
+\@writefile{lof}{\contentsline {figure}{\numberline {9}{\ignorespaces DDPG 500K-step convergence dashboard showing smoothed reward ascent, episode length, actor optimization, and late-stage critic MSE spike ($\approx 70.0$ around 450K--500K steps).}}{9}{}\protected@file@percent }
+\newlabel{fig:ddpg_diagnostics}{{9}{9}{}{}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {6}Conclusion and Future Work}{9}{}\protected@file@percent }
+\newlabel{sec:conclusion}{{6}{9}{}{}{}}
+\bibcite{zhang2026traffic}{4}
+\bibcite{he2026brain}{5}
+\bibcite{lin2025kan}{6}
+\bibcite{pedamonti2025multitask}{7}
+\bibcite{zhao2025risk}{8}
+\bibcite{lin2025ramp}{9}
+\bibcite{zhao2024survey}{10}
+\bibcite{lillicrap2015continuous}{11}
+\bibcite{schulman2017proximal}{12}
+\bibcite{haarnoja2018soft}{13}
+\bibcite{silver2014deterministic}{14}
+\bibcite{krajzewicz2012recent}{15}
+\bibcite{towers2023gymnasium}{16}
+\bibcite{dosovitskiy2017carla}{17}
+\bibcite{treiber2000congested}{18}
+\bibcite{fujimoto2018addressing}{19}
+\bibcite{okeefe1978hippocampus}{20}
+\bibcite{banino2018vector}{21}
+\bibcite{sajikumar2026intelligent}{22}
+\bibcite{prasad2025design}{23}
+\bibcite{divya2025ground}{24}
+\bibcite{sreejith2021intellisignal}{25}
+\bibcite{kumaar2023mobile}{26}
+\bibcite{mohanraj2022mobile}{27}
+\gdef \@abspage@last{11}

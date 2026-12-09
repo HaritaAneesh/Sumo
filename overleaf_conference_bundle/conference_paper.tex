@@ -1,0 +1,339 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Springer Nature Proceedings Template (svproc.cls)
+% Formatted for CML 2027 (AIAT Adelaide, Australia | Springer LNNS)
+% Progressive DRL for Autonomous Urban Navigation in SUMO
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\documentclass{svproc}
+
+\usepackage{url}
+\usepackage{graphicx}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{tabularx}
+\def\UrlFont{\rmfamily}
+
+\renewcommand{\topfraction}{0.92}
+\renewcommand{\bottomfraction}{0.92}
+\renewcommand{\textfraction}{0.06}
+\renewcommand{\floatpagefraction}{0.85}
+
+\begin{document}
+\mainmatter
+
+\title{Progressive Deep Reinforcement Learning for Autonomous Urban
+Navigation in SUMO: A Comparative Study of PPO, SAC, and DDPG
+with Bio-Inspired Hippocampal-Basal Ganglia Control}
+
+\titlerunning{Progressive DRL for Autonomous Urban Navigation in SUMO}
+
+\author{Harita Aneesh\inst{1} \and Sheron George\inst{1} \and
+Don S\inst{1,*} \and Divya Udayan J\inst{1,*}}
+
+\authorrunning{H. Aneesh et al.}
+
+\tocauthor{Harita Aneesh, Sheron George, Don S, Divya Udayan J}
+
+\institute{Department of Computer Science and Engineering, Amrita School of Computing,\\
+Amrita Vishwa Vidyapeetham, Amritapuri, India\\
+\email{am.ai.u4aid23042@am.students.amrita.edu}, \email{am.ai.u4aid23059@am.students.amrita.edu}\\
+\textsuperscript{*}Corresponding author(s). E-mail(s): \email{dons@am.amrita.edu}, \email{divyaudayanj@am.amrita.edu}}
+
+\maketitle
+
+%------------------------------------------------------------------
+\begin{abstract}
+Autonomous vehicle navigation in dense urban traffic requires continuous real-time control across signalized intersections, dynamic traffic densities, and noisy perception. Standard model-free Deep Reinforcement Learning (DRL) algorithms often suffer from sample inefficiency, action dithering, and brittle raw-coordinate state representations. In this paper, we evaluate three continuous DRL paradigms---Proximal Policy Optimization (PPO), Soft Actor-Critic (SAC), and Deep Deterministic Policy Gradient (DDPG)---inside a custom SUMO-TraCI Gymnasium environment at 10\,Hz. As our core methodological novelty, we formulate a 19-dimensional bio-inspired \textit{Hippocampal} spatial state encoder (\texttt{place.py}) based on Gaussian radial basis functions (RBFs), coupled with a Basal Ganglia action-selection formulation and a multi-objective reward engine under Gaussian perceptual noise ($\mathcal{N}(0, 0.02^2)$). Across identical urban benchmarks, deterministic off-policy DDPG outperforms stochastic PPO and SAC in mean episode return ($-182.40$ vs. $-525.85$ and $-503.00$) and cruising velocity ($8.40$\,m/s vs. $6.20$\,m/s and $5.10$\,m/s), while revealing late-stage single-critic Q-overestimation dynamics.
+
+\keywords{Autonomous Vehicles, DRL, SUMO, PPO, SAC, DDPG, Hippocampal RBF, Basal Ganglia.}
+\end{abstract}
+
+%==================================================================
+\section{Introduction}\label{sec:intro}
+%==================================================================
+Autonomous vehicle (AV) control in congested urban corridors requires continuous throttle and braking decisions amid multi-agent interactions, signalized intersections, and fluctuating traffic volumes~\cite{zhao2024survey,he2026brain}. Classical model-predictive control (MPC) offers formal constraints but struggles with non-linear multi-agent stochasticity and scaling~\cite{xu2026adaptive,tian2026decision}. Deep Reinforcement Learning (DRL) learns control policies directly from observations~\cite{pedamonti2025multitask}, yet faces three bottlenecks in microscopic traffic simulation:
+\begin{enumerate}
+    \item \textbf{Sample Inefficiency:} On-policy methods such as PPO discard rollouts after each update, inducing slow recovery and frequent early-training collisions~\cite{lin2025ramp}.
+    \item \textbf{Stochastic Action Dithering:} Gaussian action sampling induces rapid throttle oscillations in dense queues, destabilizing headways~\cite{lin2026multiagent,lin2025kan}.
+    \item \textbf{Coordinate Brittleness:} Raw Cartesian coordinates $(x,y)$ degrade rapidly under sensor noise and curved multi-junction topologies.
+\end{enumerate}
+
+To address these gaps, this paper makes four contributions: (i) a \textbf{novel 19-D Hippocampal Gaussian RBF spatial encoder (\texttt{place.py})} inside a 10\,Hz SUMO-TraCI simulator with Krauss NPC physics and unassisted ego control (\texttt{setSpeedMode}); (ii) a \textbf{Basal Ganglia action-selection} formulation mapping striatal disinhibition and dopaminergic temporal-difference learning to Actor-Critic DRL; (iii) a controlled three-phase continuous DRL benchmark comparing \textbf{PPO}, \textbf{SAC}, and \textbf{DDPG} under identical $\mathcal{N}(0, 0.02^2)$ perceptual noise; and (iv) diagnostic analysis explaining exploratory velocity paralysis in stochastic policies and late-stage Q-overestimation in single-critic DDPG.
+
+%==================================================================
+\section{Related Work}\label{sec:related}
+%==================================================================
+\textbf{Microscopic Traffic Simulation:} SUMO~\cite{krajzewicz2012recent} models multi-modal urban networks with high throughput and 10\,Hz socket control via Python-TraCI~\cite{towers2023gymnasium}. Heuristic car-following laws such as IDM~\cite{treiber2000congested} and the Krauss model operate on fixed headway assumptions and struggle in mixed-autonomy corridors, motivating DRL control~\cite{sreejith2021intellisignal}.
+
+\noindent\textbf{Continuous DRL Navigation:} On-policy PPO~\cite{schulman2017proximal} bounds policy updates via surrogate clipping but discards historical data. Off-policy SAC~\cite{haarnoja2018soft} improves sample efficiency via replay buffers and maximum-entropy exploration, though entropy bonuses can provoke throttle oscillation in tight queues~\cite{lin2026multiagent,pedamonti2025multitask}. Conversely, DDPG~\cite{lillicrap2015continuous,silver2014deterministic} learns deterministic policies without sampling jitter, though single-critic bootstrapping can suffer overestimation bias~\cite{fujimoto2018addressing}. Related recent works examine attention-based decisions~\cite{tian2026decision} and KAN architectures~\cite{lin2025kan}, yet a controlled PPO--SAC--DDPG urban corridor benchmark with bio-inspired spatial encoding remains uncharacterized.
+
+\noindent\textbf{Hippocampal Cognitive Mapping:} Biological navigation relies on hippocampal CA1/CA3 place cells firing over localized receptive fields~\cite{okeefe1978hippocampus,banino2018vector,he2026brain}. Encoding space with localized radial basis functions~\cite{xu2026adaptive,sajikumar2026intelligent,divya2025ground} anchors DRL policies to topological landmarks while filtering sensor noise.
+
+%==================================================================
+\section{Bio-Inspired SUMO Framework and State Formulation}\label{sec:env}
+%==================================================================
+As shown in Fig.~\ref{fig:overall_arch}, the framework couples a 10\,Hz SUMO-TraCI simulator, the 19-D Hippocampal RBF encoder (\texttt{place.py}), a Basal Ganglia DRL engine (PPO, SAC, or DDPG), and a multi-objective MDP reward engine.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.78\linewidth]{conference_figures/architecture_overall.png}
+\caption{Overall system architecture of the bio-inspired autonomous urban navigation framework integrating SUMO/TraCI, 19-D Hippocampal RBF perception, Basal Ganglia DRL control (PPO, SAC, or DDPG), and the multi-objective reward engine.}
+\label{fig:overall_arch}
+\end{figure}
+
+\subsection{Road Network, 12 TLS Coordination, and Krauss Physics}
+The custom SUMO network (\texttt{urban.net.xml}) spans multi-lane arterial corridors, a central ring, four diagonal connectors, and four roundabout entries. Twelve traffic light signals (TLS) regulate intersections: eight arterial junctions (\texttt{n\_north}, \texttt{n\_east}, \texttt{n\_south}, \texttt{n\_west}, \texttt{c\_ne}, \texttt{c\_nw}, \texttt{c\_se}, \texttt{c\_sw}) run synchronized 70\,s 4-phase cycles with staggered green-wave offsets ($0\text{s}, 18\text{s}, 36\text{s}, 54\text{s}$ and $9\text{s}, 27\text{s}, 45\text{s}, 63\text{s}$) yielding an optimal corridor green-wave speed of $\approx 8.40$\,m/s ($30.2$\,km/h), while four roundabout signals (\texttt{r1}--\texttt{r4}) operate 40\,s cycles.
+
+Background traffic uses seven vehicle classes (sedan, aggressive car, heavy truck, erratic driver, bicycle, bus, motorcycle) injected under sinusoidal density $\rho(t) = 0.35 + 0.15\sin(t/500)$ and governed by Stefan Krauss's stochastic car-following physics~\cite{treiber2000congested,krajzewicz2012recent}:
+\begin{equation}\label{eq:krauss}
+v_{\text{safe}} = v_l + \frac{g - v_l\,\tau}{\frac{v_l + v_{\text{ego}}}{2b} + \tau}, \quad b = 4.5\text{ m/s}^2
+\end{equation}
+For the ego vehicle \texttt{ego\_0}, SUMO's internal Krauss safety overrides are disabled via \texttt{traci.vehicle.setSpeedMode(ego\_0, 0)}, granting 100\% autonomous authority over continuous action $a_t \in [-1, +1]$ ($\pm 3.0$\,m/s$^2$):
+\begin{equation}\label{eq:speed_update}
+v_{t+1} = \text{clip}\!\left(v_t + a_t \cdot 3.0 \cdot \Delta t,\; 0,\; v_{\max}\right), \quad v_{\max} = 14.0\text{ m/s},\; \Delta t = 0.1\text{ s}
+\end{equation}
+
+\subsection{19-D Hippocampal RBF Spatial Mapping (Core Novelty)}
+To eliminate coordinate drift and discrete lane-boundary jumps, we introduce a dedicated Gaussian Radial Basis Function (RBF) place-cell spatial encoder (\texttt{HippocampalRBFEncoder} in \texttt{place.py})~\cite{okeefe1978hippocampus,he2026brain}. Route progress $x$ activates five topological receptive fields:
+\begin{equation}\label{eq:rbf_place}
+\phi_i(x) = \exp\!\left(-\frac{\|x - c_i\|^2}{2\sigma_{\text{rbf}}^2}\right), \quad i \in \{0, 1, 2, 3, 4\}
+\end{equation}
+with centroids $c_i \in \{50, 135, 200, 265, 350\}$\,m spanning entry corridor (\texttt{n\_in}), roundabout hubs (\texttt{ring\_12}, \allowbreak\texttt{ring\_23}, \allowbreak\texttt{ring\_34}), and exit corridor (\texttt{s\_out}) ($\sigma_{\text{rbf}} = 25.0$\,m). Coupled into \texttt{sumo\_env.py} via \texttt{get\_place\_cells(\allowbreak lane\_id)}, it constructs the 19-D state $\mathbf{s}_t \in \mathbb{R}^{19}$:
+\begin{equation}\label{eq:obs_vec}
+\mathbf{s}_t = \bigl[
+\underbrace{p_0, \dots, p_4}_{\text{Place Cells (5D)}},\;
+\underbrace{\hat{v}_{\text{ego}},\,\hat{x}_{\text{ego}}}_{\text{Ego (2D)}},\;
+\underbrace{\Delta x_i,\,\Delta y_i,\,\hat{v}_i}_{i=1,2,3\;(9\text{D})},\;
+\underbrace{0, 0, 0}_{\text{Reserved (3D)}}
+\bigr]
+\end{equation}
+with $\hat{v}_{\text{ego}} = v_{\text{ego}}/14$, $\hat{x}_{\text{ego}} = x_{\text{lane}}/400$, relative offsets $(\Delta x_i/100, \Delta y_i/100, v_i/14)$ for the 3 nearest neighbors, and $\mathcal{N}(0, 0.02^2)$ sensor noise on \texttt{obs[5:]} (Fig.~\ref{fig:rbf_map}).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.78\linewidth]{conference_figures/hippocampal_rbf_mapping.png}
+\caption{Hippocampal topological road segmentation (top) and continuous Gaussian RBF place-cell activations $\phi_i(x) = \exp(-\|x - c_i\|^2 / 2\sigma^2)$ across corridor centroids (bottom).}
+\label{fig:rbf_map}
+\end{figure}
+
+\subsection{Basal Ganglia Action Selection and Multi-Objective MDP}
+Mirroring vertebrate basal ganglia motor gating~\cite{pedamonti2025multitask}, the Globus Pallidus maintains tonic inhibition while striatal disinhibition releases the winning continuous command (Actor $\pi_\theta/\mu_\theta \rightarrow a_t \in [-1, +1]$), and SNc phasic dopamine Reward Prediction Errors correspond to Critic temporal-difference error $\delta_t = r_t + \gamma V(s_{t+1}) - V(s_t)$ (Fig.~\ref{fig:basal_ganglia}).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.80\linewidth]{conference_figures/architecture_basal_ganglia.png}
+\caption{Basal Ganglia action selection circuit mapped onto continuous Actor-Critic DRL control ($\mu_\theta$/$\pi_\theta$ motor selection and SNc dopaminergic TD-error $\delta_t$).}
+\label{fig:basal_ganglia}
+\end{figure}
+
+Modeled as an MDP $\mathcal{M} = \langle \mathcal{S}, \mathcal{A}, \mathcal{P}, \mathcal{R}, \gamma \rangle$ ($\gamma = 0.99$), the reward engine in \texttt{sumo\_env.py} combines four channels (collision incurs $-50.0$; Fig.~\ref{fig:mdp_channels}):
+\begin{equation}\label{eq:reward_total}
+\mathcal{R}_t = 1.0\,r_{\text{progress}} + 0.5\,r_{\text{velocity}} + 0.5\,r_{\text{safety}} + 1.0\,r_{\text{signal}}
+\end{equation}
+\begin{align}
+r_{\text{progress}} &= \frac{v_{\text{ego}}}{v_{\max}}, \qquad r_{\text{velocity}} = -\frac{|v_{\text{ego}} - 0.8\,v_{\max}|}{v_{\max}} \quad (v_{\text{target}} = 11.2\text{ m/s}) \\
+r_{\text{safety}} &= -\sum_{d_j < 20\,\text{m}} \exp\!\left(-\frac{d_j^2}{2\sigma_{\text{safe}}^2}\right), \quad \sigma_{\text{safe}} = 10.0\text{ m} \\
+r_{\text{signal}} &= \begin{cases}
+-2.0, & \text{if Red/Yellow and } v > 1.0\text{ m/s} \\
+-1.0, & \text{if Green and } v < 1.0\text{ m/s} \\
+0.0, & \text{otherwise}
+\end{cases}
+\end{align}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.49\linewidth]{conference_figures/mdp_reward_1_progress.png}\hfill
+\includegraphics[width=0.49\linewidth]{conference_figures/mdp_reward_2_velocity.png}\\[0.4em]
+\includegraphics[width=0.49\linewidth]{conference_figures/mdp_reward_3_safety.png}\hfill
+\includegraphics[width=0.49\linewidth]{conference_figures/mdp_reward_4_signal.png}
+\caption{Closed-loop MDP decomposition across the four reward channels: $r_{\text{progress}}$, $r_{\text{velocity}}$, $r_{\text{safety}}$, and $r_{\text{signal}}$.}
+\label{fig:mdp_channels}
+\end{figure}
+
+%==================================================================
+\section{Progressive DRL Architectures (PPO, SAC, DDPG)}\label{sec:architectures}
+%==================================================================
+\textbf{Phase 1 — PPO~\cite{schulman2017proximal}:} An on-policy stochastic actor-critic (\texttt{[19, 64, 64]}) optimizing a clipped surrogate objective ($\epsilon = 0.2$) using GAE ($\lambda = 0.95$) over a 2,048-step rollout buffer cleared every 10 epochs:
+\begin{equation}\label{eq:ppo_clip}
+L^{\text{CLIP}}(\theta) = \hat{\mathbb{E}}_t\!\left[\min\!\left(r_t(\theta)\hat{A}_t,\; \text{clip}(r_t(\theta),\, 1-\epsilon,\, 1+\epsilon)\hat{A}_t\right)\right]
+\end{equation}
+
+\noindent\textbf{Phase 2 — SAC~\cite{haarnoja2018soft}:} An off-policy maximum-entropy actor-critic (\texttt{[19, 256, 256]}) with a squashed Gaussian policy, twin Q-critics ($\min_{i=1,2} Q_{\bar{\phi}_i}$), 100K replay buffer (batch 256), and auto-tuned entropy temperature $\alpha$:
+\begin{align}\label{eq:sac_obj}
+J(\pi) &= \sum_{t=0}^T \mathbb{E}\!\left[\mathcal{R}_t + \alpha\,\mathcal{H}(\pi(\cdot|s_t))\right], \nonumber\\
+y &= \mathcal{R}_t + \gamma\!\left(\min_{i=1,2} Q_{\bar{\phi}_i}(s', a') - \alpha\log\pi_\theta(a'|s')\right)
+\end{align}
+
+\noindent\textbf{Phase 3 — DDPG~\cite{lillicrap2015continuous,silver2014deterministic}:} An off-policy deterministic actor-critic (\texttt{[19, 128, 128]}) outputting $a_t = \text{clip}(\mu_\theta(s_t) + \mathcal{N}(0, 0.1^2), -1, 1)$ with Polyak target averaging ($\tau = 0.005$), 100K replay buffer (batch 128), and deterministic policy gradient:
+\begin{equation}\label{eq:ddpg_policy_grad}
+L(\phi) = \frac{1}{B}\sum_{i=1}^B\!\left(Q_\phi(s_i, a_i) - y_i\right)^2, \quad \nabla_\theta J \approx \frac{1}{B}\sum_{i=1}^B \nabla_a Q_\phi(s, a)\big|_{a=\mu_\theta(s_i)}\nabla_\theta\mu_\theta(s_i)
+\end{equation}
+Figures~\ref{fig:ppo_sac_arch} and~\ref{fig:ddpg_arch} detail all three continuous control architectures.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.49\linewidth]{conference_figures/architecture_ppo.png}\hfill
+\includegraphics[width=0.49\linewidth]{conference_figures/architecture_sac.png}
+\caption{Stochastic DRL architectures: (left) on-policy PPO with 2,048-step rollout buffer and clipped loss; (right) off-policy SAC with squashed Gaussian actor and twin Q-critics.}
+\label{fig:ppo_sac_arch}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.78\linewidth]{conference_figures/architecture_ddpg.png}
+\caption{Deep Deterministic Policy Gradient (DDPG) architecture: deterministic actor $\mu_\theta(s)$, Gaussian training noise ($\sigma=0.1$), 100K replay buffer, and Polyak target networks ($\tau=0.005$).}
+\label{fig:ddpg_arch}
+\end{figure}
+
+%==================================================================
+\section{Experimental Setup and Benchmark Results}\label{sec:results}
+%==================================================================
+All three algorithms were trained for 500,000 steps under identical seeds and 19-D Hippocampal RBF states using Adam (Table~\ref{tab:hyperparams}).
+
+\begin{table}[htbp]
+\centering
+\caption{Hyperparameter configuration across evaluated DRL paradigms (500K steps each).}
+\label{tab:hyperparams}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lccc}
+\hline\noalign{\smallskip}
+\textbf{Hyperparameter} & \textbf{PPO} & \textbf{SAC} & \textbf{DDPG} \\
+\noalign{\smallskip}\hline\noalign{\smallskip}
+Learning Rate ($\alpha$) & $3\times 10^{-4}$ & $3\times 10^{-4}$ & $1\times 10^{-3}$ \\
+Buffer / Batch Size & 2,048 (On-policy) / 64 & 100,000 / 256 & 100,000 / 128 \\
+Discount ($\gamma$) / Polyak ($\tau$) & $0.99$ / N/A & $0.99$ / $0.005$ & $0.99$ / $0.005$ \\
+Policy & Gaussian ($\mu, \sigma$) & Squashed Gaussian & Deterministic \\
+Exploration & GAE ($\lambda=0.95$) & Auto-Entropy ($\alpha$) & $\mathcal{N}(0, 0.1^2)$ (5K warm-up) \\
+\noalign{\smallskip}\hline
+\end{tabular}%
+}
+\end{table}
+
+\subsection{PPO \& SAC Baselines: Exploratory Trapping and Velocity Paralysis}
+In Phase 1 and Phase 2 (Fig.~\ref{fig:ppo_sac_comp}), PPO ($-525.85$ mean return, $6.20$\,m/s) and SAC ($-503.00$ return, $5.10$\,m/s) both remained trapped in negative reward basins. Under $\mathcal{N}(0, 0.02^2)$ kinematic noise, stochastic action sampling in PPO and forced entropy maximization in SAC caused rapid throttle dithering, decelerating into \textit{velocity paralysis} ($<2$\,m/s in dense queues), missing 8.40\,m/s green waves, and incurring high signal delays ($>45$\,s).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.49\linewidth]{conference_figures/graph5_velocity_profile.png}\hfill
+\includegraphics[width=0.49\linewidth]{conference_figures/ppo_vs_sac_comparison.png}
+\caption{Stochastic baseline behavior: (left) velocity paralysis drop under sensory noise; (right) PPO vs. SAC reward progression in dense traffic.}
+\label{fig:ppo_sac_comp}
+\end{figure}
+
+\subsection{Tri-Model Benchmark and DDPG Q-Overestimation Analysis}
+Table~\ref{tab:results} and Fig.~\ref{fig:benchmark_pair} show that DDPG achieves $\mathbf{-182.40}$ mean episode return ($65.3\%$ and $63.7\%$ lower penalty than PPO and SAC) and $\mathbf{8.40}$\,m/s ($30.2$\,km/h) cruising velocity ($+35.5\%$ over PPO; $+64.7\%$ over SAC), matching the 8.40\,m/s green-wave speed without dithering and converging within 75K steps.
+
+\begin{table}[htbp]
+\centering
+\caption{Empirical benchmark across PPO, SAC, and DDPG (10 evaluation episodes).}
+\label{tab:results}
+\resizebox{\linewidth}{!}{%
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{lcccc}
+\hline\noalign{\smallskip}
+\textbf{Model} & \textbf{Paradigm} & \textbf{Action Selection} & \textbf{Mean Speed (m/s)} & \textbf{Mean Reward} \\
+\noalign{\smallskip}\hline\noalign{\smallskip}
+PPO & On-policy & Stochastic Gaussian & 6.20 & $-525.85$ \\
+SAC & Off-policy & Max-Entropy Gaussian & 5.10 & $-503.00$ \\
+\textbf{DDPG} & \textbf{Off-policy} & \textbf{Deterministic Continuous} & \textbf{8.40} & $\mathbf{-182.40}$ \\
+\noalign{\smallskip}\hline
+\end{tabular}%
+}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.53\linewidth]{conference_figures/comparison_bar_chart.png}\hfill
+\includegraphics[width=0.45\linewidth]{conference_figures/comparison_reward_curve.png}
+\caption{Tri-model benchmark across PPO, SAC, and DDPG: (left) cruising velocity and mean episode reward vs. target speed ($11.2$\,m/s); (right) 500K-step reward trajectories.}
+\label{fig:benchmark_pair}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.72\linewidth]{conference_figures/ddpg_training_dashboard.png}
+\caption{DDPG 500K-step convergence dashboard showing smoothed reward ascent, episode length, actor optimization, and late-stage critic MSE spike ($\approx 70.0$ around 450K--500K steps).}
+\label{fig:ddpg_diagnostics}
+\end{figure}
+
+As shown in Fig.~\ref{fig:ddpg_diagnostics}, actor loss smoothly converges to $\approx -42.0$, while critic Bellman MSE stays within $4.0$--$6.0$ until $4.5\times 10^5$ steps. Between $450\text{K}$ and $500\text{K}$ steps, smoothed return dips from $+310$ to $+169$ alongside a critic MSE spike reaching $70.0$, reflecting single-critic Q-overestimation bias.
+
+%==================================================================
+\section{Conclusion and Future Work}\label{sec:conclusion}
+%==================================================================
+We presented a 19-D Hippocampal RBF place-cell spatial encoder (\texttt{place.py}) and Basal Ganglia Actor-Critic benchmark comparing PPO, SAC, and DDPG in a 10\,Hz SUMO-TraCI urban environment. Eliminating stochastic throttle dithering enables DDPG to achieve $8.40$\,m/s green-wave cruising and $-182.40$ mean return while uncovering single-critic Q-overestimation between 450K and 500K steps. Future work will incorporate a supervisory Time-To-Collision looming shield and ROS\,2 hardware deployment~\cite{prasad2025design}.
+
+\subsubsection*{Acknowledgement}
+The authors gratefully acknowledge Sri Mata Amritanandamayi Devi (Amma), Chancellor, Amrita Vishwa Vidyapeetham, for her inspiration and for supporting this research.
+
+%==================================================================
+\begin{thebibliography}{99}
+
+\bibitem{xu2026adaptive}
+Liao, Y., Wang, C., Yu, N., Yu, H., Xiao, K.: A brain-inspired framework integrating entorhinal-hippocampal-prefrontal circuits for adaptive navigation in mobile robots. Electron. Res. Arch. (2026)
+
+\bibitem{tian2026decision}
+Tian, Z., Zhao, D., Lin, Z., Zhao, W., Flynn, D., Tian, D., Sun, Y.: Balanced exploration and attention-inspired decision making for autonomous driving. IEEE Trans. Veh. Technol. 75(1), 84--99 (2026)
+
+\bibitem{lin2026multiagent}
+Lin, Z., Liu, S., Tian, Z., Zhao, D., Lan, J., Wei, C.: Hierarchical multi-agent MCTS for safety-critical coordination in mixed-autonomy roundabouts. IEEE Trans. Veh. Technol. 75(9), 18996--19008 (2026)
+
+\bibitem{he2026brain}
+He, X., Meng, X., Mo, L., Zhang, Y., Yu, F., Liu, J.: A comprehensive review of brain-inspired navigation. ACM Comput. Surv. (2026)
+
+\bibitem{lin2025kan}
+Lin, Z., Tian, Z., Lan, J., Zhang, Q., Ye, Z., Zhuang, H., Zhao, X.: A conflicts-free, speed-lossless KAN-based reinforcement learning decision system for interactive driving in roundabouts. IEEE Trans. Intell. Transp. Syst. 26(10), 16377--16390 (2025)
+
+\bibitem{pedamonti2025multitask}
+Pedamonti, D., Mohinta, S., Dimitrov, M.V., Malagon-Vina, H., Ciocchi, S., Costa, R.P.: Hippocampus supports multi-task reinforcement learning under partial observability. Nat. Commun. 16, 9619 (2025)
+
+\bibitem{lin2025ramp}
+Lin, Z., Lan, J., Zhao, X.: KAN-LSTM enhanced multi-agent advantage actor-critic reinforcement learning for autonomous ramp merging. IEEE Trans. Veh. Technol. (2025)
+
+\bibitem{zhao2024survey}
+Zhao, J., et al.: Autonomous driving system: a comprehensive survey. Expert Syst. Appl. 242, 122836 (2024)
+
+\bibitem{lillicrap2015continuous}
+Lillicrap, T.P., et al.: Continuous control with deep reinforcement learning. In: ICLR (2016)
+
+\bibitem{schulman2017proximal}
+Schulman, J., Wolski, F., Dhariwal, P., Radford, A., Klimov, O.: Proximal policy optimization algorithms. arXiv:1707.06347 (2017)
+
+\bibitem{haarnoja2018soft}
+Haarnoja, T., Zhou, A., Abbeel, P., Levine, S.: Soft actor-critic: off-policy maximum entropy deep reinforcement learning with a stochastic actor. In: ICML, pp. 1861--1870 (2018)
+
+\bibitem{silver2014deterministic}
+Silver, D., Lever, G., Heess, N., Degris, T., Wierstra, D., Riedmiller, M.: Deterministic policy gradient algorithms. In: ICML, pp. 387--395 (2014)
+
+\bibitem{krajzewicz2012recent}
+Krajzewicz, D., Erdmann, J., Behrisch, M., Bieker, L.: Recent development and applications of SUMO. Int. J. Adv. Syst. Meas. 5(3\&4), 128--138 (2012)
+
+\bibitem{towers2023gymnasium}
+Towers, M., et al.: Gymnasium: a standard interface for reinforcement learning environments. arXiv:2407.17032 (2024)
+
+\bibitem{treiber2000congested}
+Treiber, M., Hennecke, A., Helbing, D.: Congested traffic states in empirical observations and microscopic simulations. Phys. Rev. E 62(2), 1805 (2000)
+
+\bibitem{fujimoto2018addressing}
+Fujimoto, S., van Hoof, H., Meger, D.: Addressing function approximation error in actor-critic methods. In: ICML, pp. 1587--1596 (2018)
+
+\bibitem{okeefe1978hippocampus}
+O'Keefe, J., Nadel, L.: The Hippocampus as a Cognitive Map. Oxford University Press (1978)
+
+\bibitem{banino2018vector}
+Banino, A., et al.: Vector-based navigation using grid-like representations in artificial agents. Nature 557(7705), 429--433 (2018)
+
+\bibitem{sajikumar2026intelligent}
+Sajikumar, A., Ranjan, A., Divya~Udayan, J.: Intelligent sound-based navigation: hybrid TDNN-LSTM model for service robots. LNEE, vol. 1461. Springer (2026)
+
+\bibitem{prasad2025design}
+Prasad, A., et al.: Design and implementation of ROS 2 controlled robotic arm for bomb disposal. LNNS, vol. 1304. Springer (2025)
+
+\bibitem{divya2025ground}
+Divya, U.J., et al.: Ground plane synchronization in VR applications using indoor robots. LNEE, vol. 1273, pp. 759--768. Springer (2025)
+
+\bibitem{sreejith2021intellisignal}
+Sreejith, K., Mathi, S.: IntelliSignal: map-integrated traffic flow optimization using RL and SUMO. In: IEEE ICCCS, pp. 1--6 (2021)
+
+\end{thebibliography}
+
+\end{document}

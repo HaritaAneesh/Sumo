@@ -1,0 +1,219 @@
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex)
+ restricted \write18 enabled.
+entering extended mode
+(./conference_paper.tex
+LaTeX2e <2023-11-01> patch level 1
+L3 programming layer <2024-01-22>
+(./svproc.cls
+Document Class: svproc 2016/07/20 v1.3 
+ LaTeX document class for Proceedings volumes
+(/usr/share/texlive/texmf-dist/tex/latex/base/article.cls
+Document Class: article 2023/05/17 v1.4n Standard LaTeX document class
+(/usr/share/texlive/texmf-dist/tex/latex/base/size10.clo))
+(/usr/share/texlive/texmf-dist/tex/latex/tools/multicol.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/oberdiek/aliascnt.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/url/url.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/graphicx.sty
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/keyval.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/graphics.sty
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/trig.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/graphics-cfg/graphics.cfg)
+(/usr/share/texlive/texmf-dist/tex/latex/graphics-def/pdftex.def)))
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsmath.sty
+For additional information on amsmath, use the `?' option.
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amstext.sty
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsgen.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsbsy.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsopn.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/amsfonts/amssymb.sty
+(/usr/share/texlive/texmf-dist/tex/latex/amsfonts/amsfonts.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/tools/tabularx.sty
+(/usr/share/texlive/texmf-dist/tex/latex/tools/array.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/geometry/geometry.sty
+(/usr/share/texlive/texmf-dist/tex/generic/iftex/ifvtex.sty
+(/usr/share/texlive/texmf-dist/tex/generic/iftex/iftex.sty)))
+(/usr/share/texlive/texmf-dist/tex/latex/l3backend/l3backend-pdftex.def)
+(./conference_paper.aux)
+(/usr/share/texlive/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
+[Loading MPS to PDF converter (version 2006.09.02).]
+) (/usr/share/texlive/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base.sty
+(/usr/share/texlive/texmf-dist/tex/latex/latexconfig/epstopdf-sys.cfg))
+*geometry* driver: auto-detecting
+*geometry* detected driver: pdftex
+(/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsa.fd)
+(/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsb.fd) [1{/var/lib/texmf/fo
+nts/map/pdftex/updmap/pdftex.map}] [2] [3] [4 <./conference_figures/architectur
+e_overall.png (PNG copy)>]
+
+LaTeX Warning: Reference `fig:basal_ganglia' on page 5 undefined on input line 
+279.
+
+
+Overfull \hbox (1.17049pt too wide) in paragraph at lines 294--299
+\OT1/cmr/m/n/10 The nav-i-ga-tion prob-lem is for-mu-lated as a con-tin-u-ous M
+arkov De-ci-sion Pro-cess $\OMS/cmsy/m/n/10 M \OT1/cmr/m/n/10 = \OMS/cmsy/m/n/1
+0 hS\OML/cmm/m/it/10 ; \OMS/cmsy/m/n/10 A\OML/cmm/m/it/10 ; \OMS/cmsy/m/n/10 P\
+OML/cmm/m/it/10 ; \OMS/cmsy/m/n/10 R\OML/cmm/m/it/10 ; ^^M\OMS/cmsy/m/n/10 i$
+[5 <./conference_figures/hippocampal_rbf_mapping.png> <./conference_figures/gra
+ph4_sensory_heatmap.png>]
+
+LaTeX Warning: Reference `fig:mdp_channels' on page 6 undefined on input line 3
+14.
+
+[6 <./conference_figures/architecture_basal_ganglia.png>] [7 <./conference_figu
+res/mdp_reward_1_progress.png> <./conference_figures/mdp_reward_2_velocity.png>
+ <./conference_figures/mdp_reward_3_safety.png> <./conference_figures/mdp_rewar
+d_4_signal.png> <./conference_figures/architecture_ppo.png>] [8 <./conference_f
+igures/architecture_sac.png> <./conference_figures/architecture_ddpg.png>]
+[9 <./conference_figures/graph1_bio_convergence.png> <./conference_figures/grap
+h3_success_rate.png> <./conference_figures/graph5_velocity_profile.png> <./conf
+erence_figures/graph2_waiting_time.png>]
+Overfull \hbox (1.85622pt too wide) in paragraph at lines 553--558
+\OT1/cmr/m/n/10 out-per-form-ing PPO ($\OMS/cmsy/m/n/10 ^^@\OT1/cmr/m/n/10 525\
+OML/cmm/m/it/10 :\OT1/cmr/m/n/10 85$) by $+343\OML/cmm/m/it/10 :\OT1/cmr/m/n/10
+ 45$ points ($65\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 3%$ penalty re-duc-tion) and 
+SAC ($\OMS/cmsy/m/n/10 ^^@\OT1/cmr/m/n/10 503\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 
+00$)
+
+Overfull \hbox (5.8365pt too wide) in paragraph at lines 558--562
+[]\OT1/cmr/bx/n/10 Superior Traf-fic Cruis-ing Through-put: \OT1/cmr/m/n/10 DDP
+G achieves a mean cruis-ing ve-loc-ity of $[]$m/s
+[10 <./conference_figures/ppo_vs_sac_comparison.png> <./conference_figures/comp
+arison_bar_chart.png> <./conference_figures/comparison_reward_curve.png>]
+Overfull \hbox (6.64236pt too wide) in paragraph at lines 613--614
+ \OT1/cmr/bx/n/10 Ac-knowl-edge-ment \OT1/cmr/m/n/10 The au-thors grate-fully a
+c-knowl-edge Sri Mata Am-ri-tanan-damayi Devi (Amma),
+[11 <./conference_figures/ddpg_training_dashboard.png> <./conference_figures/dd
+pg_loss_curves.png>] [12] [13] (./conference_paper.aux)
+
+LaTeX Warning: There were undefined references.
+
+
+LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
+
+ )
+(see the transcript file for additional information)</usr/share/texlive/texmf-d
+ist/fonts/type1/public/amsfonts/cm/cmbx10.pfb></usr/share/texlive/texmf-dist/fo
+nts/type1/public/amsfonts/cm/cmbx12.pfb></usr/share/texlive/texmf-dist/fonts/ty
+pe1/public/amsfonts/cm/cmbx9.pfb></usr/share/texlive/texmf-dist/fonts/type1/pub
+lic/amsfonts/cm/cmex10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/am
+sfonts/cm/cmmi10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts
+/cm/cmmi5.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmm
+i6.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi7.pfb>
+</usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi9.pfb></usr/s
+hare/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></usr/share/te
+xlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr5.pfb></usr/share/texlive/te
+xmf-dist/fonts/type1/public/amsfonts/cm/cmr6.pfb></usr/share/texlive/texmf-dist
+/fonts/type1/public/amsfonts/cm/cmr7.pfb></usr/share/texlive/texmf-dist/fonts/t
+ype1/public/amsfonts/cm/cmr9.pfb></usr/share/texlive/texmf-dist/fonts/type1/pub
+lic/amsfonts/cm/cmsy10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/am
+sfonts/cm/cmsy5.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/
+cm/cmsy6.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy
+7.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy9.pfb><
+/usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmti9.pfb></usr/sh
+are/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmtt10.pfb></usr/share/te
+xlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmtt9.pfb></usr/share/texlive/t
+exmf-dist/fonts/type1/public/amsfonts/symbols/msbm10.pfb>
+Output written on conference_paper.pdf (13 pages, 5536106 bytes).
+Transcript written on conference_paper.log.
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex)
+ restricted \write18 enabled.
+entering extended mode
+(./conference_paper.tex
+LaTeX2e <2023-11-01> patch level 1
+L3 programming layer <2024-01-22>
+(./svproc.cls
+Document Class: svproc 2016/07/20 v1.3 
+ LaTeX document class for Proceedings volumes
+(/usr/share/texlive/texmf-dist/tex/latex/base/article.cls
+Document Class: article 2023/05/17 v1.4n Standard LaTeX document class
+(/usr/share/texlive/texmf-dist/tex/latex/base/size10.clo))
+(/usr/share/texlive/texmf-dist/tex/latex/tools/multicol.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/oberdiek/aliascnt.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/url/url.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/graphicx.sty
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/keyval.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/graphics.sty
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/trig.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/graphics-cfg/graphics.cfg)
+(/usr/share/texlive/texmf-dist/tex/latex/graphics-def/pdftex.def)))
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsmath.sty
+For additional information on amsmath, use the `?' option.
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amstext.sty
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsgen.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsbsy.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsopn.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/amsfonts/amssymb.sty
+(/usr/share/texlive/texmf-dist/tex/latex/amsfonts/amsfonts.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/tools/tabularx.sty
+(/usr/share/texlive/texmf-dist/tex/latex/tools/array.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/geometry/geometry.sty
+(/usr/share/texlive/texmf-dist/tex/generic/iftex/ifvtex.sty
+(/usr/share/texlive/texmf-dist/tex/generic/iftex/iftex.sty)))
+(/usr/share/texlive/texmf-dist/tex/latex/l3backend/l3backend-pdftex.def)
+(./conference_paper.aux)
+(/usr/share/texlive/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
+[Loading MPS to PDF converter (version 2006.09.02).]
+) (/usr/share/texlive/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base.sty
+(/usr/share/texlive/texmf-dist/tex/latex/latexconfig/epstopdf-sys.cfg))
+*geometry* driver: auto-detecting
+*geometry* detected driver: pdftex
+(/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsa.fd)
+(/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsb.fd) [1{/var/lib/texmf/fo
+nts/map/pdftex/updmap/pdftex.map}] [2] [3] [4 <./conference_figures/architectur
+e_overall.png (PNG copy)>]
+Overfull \hbox (1.17049pt too wide) in paragraph at lines 294--299
+\OT1/cmr/m/n/10 The nav-i-ga-tion prob-lem is for-mu-lated as a con-tin-u-ous M
+arkov De-ci-sion Pro-cess $\OMS/cmsy/m/n/10 M \OT1/cmr/m/n/10 = \OMS/cmsy/m/n/1
+0 hS\OML/cmm/m/it/10 ; \OMS/cmsy/m/n/10 A\OML/cmm/m/it/10 ; \OMS/cmsy/m/n/10 P\
+OML/cmm/m/it/10 ; \OMS/cmsy/m/n/10 R\OML/cmm/m/it/10 ; ^^M\OMS/cmsy/m/n/10 i$
+[5 <./conference_figures/hippocampal_rbf_mapping.png> <./conference_figures/gra
+ph4_sensory_heatmap.png>] [6 <./conference_figures/architecture_basal_ganglia.p
+ng>] [7 <./conference_figures/mdp_reward_1_progress.png> <./conference_figures/
+mdp_reward_2_velocity.png> <./conference_figures/mdp_reward_3_safety.png> <./co
+nference_figures/mdp_reward_4_signal.png> <./conference_figures/architecture_pp
+o.png>] [8 <./conference_figures/architecture_sac.png> <./conference_figures/ar
+chitecture_ddpg.png>] [9 <./conference_figures/graph1_bio_convergence.png> <./c
+onference_figures/graph3_success_rate.png> <./conference_figures/graph5_velocit
+y_profile.png> <./conference_figures/graph2_waiting_time.png>]
+Overfull \hbox (1.85622pt too wide) in paragraph at lines 553--558
+\OT1/cmr/m/n/10 out-per-form-ing PPO ($\OMS/cmsy/m/n/10 ^^@\OT1/cmr/m/n/10 525\
+OML/cmm/m/it/10 :\OT1/cmr/m/n/10 85$) by $+343\OML/cmm/m/it/10 :\OT1/cmr/m/n/10
+ 45$ points ($65\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 3%$ penalty re-duc-tion) and 
+SAC ($\OMS/cmsy/m/n/10 ^^@\OT1/cmr/m/n/10 503\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 
+00$)
+
+Overfull \hbox (5.8365pt too wide) in paragraph at lines 558--562
+[]\OT1/cmr/bx/n/10 Superior Traf-fic Cruis-ing Through-put: \OT1/cmr/m/n/10 DDP
+G achieves a mean cruis-ing ve-loc-ity of $[]$m/s
+[10 <./conference_figures/ppo_vs_sac_comparison.png> <./conference_figures/comp
+arison_bar_chart.png> <./conference_figures/comparison_reward_curve.png>]
+Overfull \hbox (6.64236pt too wide) in paragraph at lines 613--614
+ \OT1/cmr/bx/n/10 Ac-knowl-edge-ment \OT1/cmr/m/n/10 The au-thors grate-fully a
+c-knowl-edge Sri Mata Am-ri-tanan-damayi Devi (Amma),
+[11 <./conference_figures/ddpg_training_dashboard.png> <./conference_figures/dd
+pg_loss_curves.png>] [12] [13] (./conference_paper.aux) )
+(see the transcript file for additional information)</usr/share/texlive/texmf-d
+ist/fonts/type1/public/amsfonts/cm/cmbx10.pfb></usr/share/texlive/texmf-dist/fo
+nts/type1/public/amsfonts/cm/cmbx12.pfb></usr/share/texlive/texmf-dist/fonts/ty
+pe1/public/amsfonts/cm/cmbx9.pfb></usr/share/texlive/texmf-dist/fonts/type1/pub
+lic/amsfonts/cm/cmex10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/am
+sfonts/cm/cmmi10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts
+/cm/cmmi5.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmm
+i6.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi7.pfb>
+</usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi9.pfb></usr/s
+hare/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></usr/share/te
+xlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr5.pfb></usr/share/texlive/te
+xmf-dist/fonts/type1/public/amsfonts/cm/cmr6.pfb></usr/share/texlive/texmf-dist
+/fonts/type1/public/amsfonts/cm/cmr7.pfb></usr/share/texlive/texmf-dist/fonts/t
+ype1/public/amsfonts/cm/cmr9.pfb></usr/share/texlive/texmf-dist/fonts/type1/pub
+lic/amsfonts/cm/cmsy10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/am
+sfonts/cm/cmsy5.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/
+cm/cmsy6.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy
+7.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy9.pfb><
+/usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmti9.pfb></usr/sh
+are/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmtt10.pfb></usr/share/te
+xlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmtt9.pfb></usr/share/texlive/t
+exmf-dist/fonts/type1/public/amsfonts/symbols/msbm10.pfb>
+Output written on conference_paper.pdf (13 pages, 5535831 bytes).
+Transcript written on conference_paper.log.

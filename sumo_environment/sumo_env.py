@@ -9,6 +9,12 @@ if "SUMO_HOME" in os.environ:
     sys.path += [os.path.join(os.environ["SUMO_HOME"], "tools")]
 import traci
 
+# Import Bio-Inspired Hippocampal Place Cell RBF Spatial Encoder
+try:
+    from place import get_place_cells, place
+except ImportError:
+    from sumo_environment.place import get_place_cells, place
+
 SUMO_CFG = os.path.join(
     os.path.dirname(os.path.abspath(__file__)),
     "network", "urban.sumocfg"
@@ -222,6 +228,15 @@ class SumoTrafficEnv(gym.Env):
         obs = np.zeros(19, dtype=np.float32)
         if EGO_ID not in traci.vehicle.getIDList(): return obs
         
+        # -----------------------------------------------------------------
+        # 1. Hippocampal Place Cells (Dimensions 0 to 4)
+        # Formula: φᵢ(x) = exp( - ||x - cᵢ||² / (2 · σ²) )
+        # Encoded via place.py (Hippocampal RBF Spatial Encoder)
+        # Mathematical Equation: φᵢ(x) = exp( - ||x - cᵢ||² / (2 · σ²) )
+        # Centroids: c_0: "n_in", c_1: "ring_12", c_2: "ring_23", c_3: "ring_34", c_4: "s_out"
+        # Continuous encoder module: hippocampal_rbf.py (HippocampalRBFEncoder)
+        # In discrete simulation, active topological sector fires at peak (1.0).
+        # -----------------------------------------------------------------
         lane_id = traci.vehicle.getLaneID(EGO_ID)
         place_id = 4
         if "n_in" in lane_id:
@@ -233,6 +248,8 @@ class SumoTrafficEnv(gym.Env):
         elif "ring_34" in lane_id or ":r3" in lane_id:
             place_id = 3
         obs[place_id] = 1.0 
+        place_vec, place_id = get_place_cells(lane_id)
+        obs[0:5] = place_vec 
         
         obs[5] = traci.vehicle.getSpeed(EGO_ID) / 14.0
         obs[6] = traci.vehicle.getLanePosition(EGO_ID) / 400.0

@@ -1,20 +1,27 @@
+import os
 import sys
 import time
 from stable_baselines3 import PPO
 
-# Ensure the script can find your sumo_env.py
-sys.path.insert(0, '/home/pavilion/ros2_ws/src/sumo_traffic_env/sumo_traffic_env')
+# Auto-resolve path to sumo_environment
+SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
+PROJECT_ROOT = os.path.dirname(SCRIPT_DIR)
+sys.path.insert(0, os.path.join(PROJECT_ROOT, 'sumo_environment'))
 from sumo_env import SumoTrafficEnv
 
 def visualize():
     print("--- Launching H-BG Agent GUI Visualization ---")
     
     # 1. Initialize environment with GUI enabled
-    # This will open the SUMO window automatically
     env = SumoTrafficEnv(gui=True)
     
     # 2. Load your final trained model
-    model_path = "/home/pavilion/ros2_ws/src/rl_agent/logs/ppo_agent_final"
+    candidates = [
+        os.path.join(SCRIPT_DIR, 'logs', 'ppo_agent_final.zip'),
+        os.path.join(SCRIPT_DIR, 'logs', 'ppo_ckpt_500000_steps.zip'),
+        os.path.join(SCRIPT_DIR, 'ppo_archive', 'logs', 'ppo_agent_final.zip')
+    ]
+    model_path = next((p for p in candidates if os.path.exists(p)), candidates[0])
     model = PPO.load(model_path)
     
     print(f"✓ Model '{model_path}' loaded. Starting visualization...")
